@@ -7,16 +7,19 @@ from typing import Callable
 import customtkinter as ctk
 
 from core.services import get_service_start_type, disable_service, enable_service
+from gui.theme import (
+    BG_MAIN, BG_CARD, BG_CARD2, BORDER, AMBER, GREEN, RED, TEXT, MUTED, SUBMUTED,
+    FONT_H2, FONT_BODY, FONT_SMALL, category_color, make_tab_header
+)
 
-BG_DARK  = "#0F172A"
-BG_CARD  = "#1E293B"
-BG_ROW   = "#263044"
-ACCENT   = "#2563EB"
-SUCCESS  = "#16A34A"
-WARNING  = "#D97706"
-DANGER   = "#DC2626"
-FG_MUTED = "#94A3B8"
-FG_TEXT  = "#F1F5F9"
+BG_DARK  = BG_MAIN
+BG_ROW   = BG_CARD2
+ACCENT   = AMBER
+SUCCESS  = GREEN
+WARNING  = AMBER
+DANGER   = RED
+FG_MUTED = MUTED
+FG_TEXT  = TEXT
 
 CATEGORY_COLORS = {
     "Telemetry":   "#7C3AED",
@@ -26,7 +29,6 @@ CATEGORY_COLORS = {
     "Security":    "#DC2626",
     "Useless":     "#64748B",
 }
-
 
 class ServicesTab(ctk.CTkFrame):
     def __init__(self, parent, services_data: list, set_status: Callable, progress_bar, **kwargs):

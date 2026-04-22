@@ -8,16 +8,19 @@ from typing import Callable
 import customtkinter as ctk
 
 from core.apps import get_installed_appx_packages
+from gui.theme import (
+    BG_MAIN, BG_CARD, BG_CARD2, BORDER, RED, GREEN, AMBER, TEXT, MUTED,
+    FONT_H2, FONT_BODY, FONT_SMALL, make_tab_header
+)
 
-BG_DARK  = "#0F172A"
-BG_CARD  = "#1E293B"
-BG_ROW   = "#263044"
-ACCENT   = "#2563EB"
-SUCCESS  = "#16A34A"
-WARNING  = "#D97706"
-DANGER   = "#DC2626"
-FG_MUTED = "#94A3B8"
-FG_TEXT  = "#F1F5F9"
+BG_DARK  = BG_MAIN
+BG_ROW   = BG_CARD2
+ACCENT   = RED
+SUCCESS  = GREEN
+WARNING  = AMBER
+DANGER   = RED
+FG_MUTED = MUTED
+FG_TEXT  = TEXT
 
 CATEGORIES = ["All", "Microsoft", "Games", "Third-party"]
 

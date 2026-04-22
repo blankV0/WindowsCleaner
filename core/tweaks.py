@@ -2,6 +2,7 @@
 Applies system tweaks — registry edits, commands, and special actions.
 """
 import os
+import shutil
 import subprocess
 import logging
 from typing import Callable, Optional
@@ -39,6 +40,74 @@ def _create_god_mode() -> bool:
         return False
 
 
+def _enable_ultimate_performance() -> bool:
+    """Unlock and activate the Ultimate Performance power plan."""
+    try:
+        # Duplicate the hidden scheme
+        result = subprocess.run(
+            "powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61",
+            shell=True, capture_output=True, text=True,
+            creationflags=subprocess.CREATE_NO_WINDOW
+        )
+        output = result.stdout.strip()
+        # Extract the new GUID from output like "Power Scheme GUID: <guid>  ..."
+        guid = None
+        for part in output.split():
+            if len(part) == 36 and part.count("-") == 4:
+                guid = part
+                break
+        if guid:
+            _run(f"powercfg /setactive {guid}")
+        else:
+            # Already exists — try setting active by scheme name
+            _run("powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61")
+        logger.info("Ultimate Performance power plan activated")
+        return True
+    except Exception as e:
+        logger.error(f"Failed to enable Ultimate Performance: {e}")
+        return False
+
+
+def _delete_temp_files() -> bool:
+    """Delete files in %TEMP% and C:\\Windows\\Temp."""
+    deleted = 0
+    errors = 0
+    for folder in [os.environ.get("TEMP", ""), r"C:\Windows\Temp"]:
+        if not folder or not os.path.isdir(folder):
+            continue
+        for entry in os.scandir(folder):
+            try:
+                if entry.is_dir(follow_symlinks=False):
+                    shutil.rmtree(entry.path, ignore_errors=True)
+                else:
+                    os.remove(entry.path)
+                deleted += 1
+            except Exception:
+                errors += 1
+    logger.info(f"Temp cleanup: {deleted} items removed, {errors} skipped (in use)")
+    return True
+
+
+def _create_restore_point() -> bool:
+    """Create a Windows System Restore Point via PowerShell."""
+    try:
+        ps = (
+            'powershell -NonInteractive -Command "'
+            'Enable-ComputerRestore -Drive C:\\; '
+            'Checkpoint-Computer -Description \\"WindowsCleaner Backup\\" '
+            '-RestorePointType \\"MODIFY_SETTINGS\\""'
+        )
+        result = subprocess.run(
+            ps, shell=True, capture_output=True, text=True,
+            creationflags=subprocess.CREATE_NO_WINDOW, timeout=60
+        )
+        logger.info(f"Restore point created: {result.stdout.strip()}")
+        return result.returncode == 0
+    except Exception as e:
+        logger.error(f"Failed to create restore point: {e}")
+        return False
+
+
 def apply_tweak(tweak: dict) -> bool:
     """
     Apply a single tweak definition (from tweaks.json).
@@ -73,6 +142,15 @@ def apply_tweak(tweak: dict) -> bool:
         special = tweak["special"]
         if special == "god_mode":
             ok = _create_god_mode()
+            results.append(ok)
+        elif special == "ultimate_performance":
+            ok = _enable_ultimate_performance()
+            results.append(ok)
+        elif special == "delete_temp":
+            ok = _delete_temp_files()
+            results.append(ok)
+        elif special == "restore_point":
+            ok = _create_restore_point()
             results.append(ok)
 
     # If nothing was defined, return False

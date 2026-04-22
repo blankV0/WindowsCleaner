@@ -1,481 +1,75 @@
 [
-  {
-    "id": "disable_telemetry",
-    "name": "Disable Telemetry",
-    "description": "Stops Windows from sending diagnostic data to Microsoft",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
-        "name": "AllowTelemetry",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
-        "name": "AllowTelemetry",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
-        "name": "AllowTelemetry",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_activity_history",
-    "name": "Disable Activity History",
-    "description": "Stops Windows from storing your activity history and sending it to Microsoft",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
-        "name": "EnableActivityFeed",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
-        "name": "PublishUserActivities",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
-        "name": "UploadUserActivities",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_location",
-    "name": "Disable Location Tracking",
-    "description": "Disables the location service system-wide",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
-        "name": "Value",
-        "type": "String",
-        "value": "Deny"
-      }
-    ]
-  },
-  {
-    "id": "disable_advertising_id",
-    "name": "Disable Advertising ID",
-    "description": "Disables the unique advertising ID used to track you across apps",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
-        "name": "Enabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
-        "name": "DisabledByGroupPolicy",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  },
-  {
-    "id": "disable_cortana",
-    "name": "Disable Cortana",
-    "description": "Disables Cortana completely including web search in Start Menu",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
-        "name": "AllowCortana",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
-        "name": "AllowSearchToUseLocation",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
-        "name": "DisableWebSearch",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  },
-  {
-    "id": "disable_bing_search",
-    "name": "Disable Bing Search in Start Menu",
-    "description": "Removes Bing web results from Start Menu search",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
-        "name": "BingSearchEnabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
-        "name": "CortanaConsent",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_app_launch_tracking",
-    "name": "Disable App Launch Tracking",
-    "description": "Stops Windows from tracking which apps you launch",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "Start_TrackProgs",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_diagnostics",
-    "name": "Disable Diagnostic Tracking Service",
-    "description": "Disables the DiagTrack/Connected User Experiences service",
-    "category": "Privacy",
-    "services": ["DiagTrack", "dmwappushservice"]
-  },
-  {
-    "id": "disable_copilot",
-    "name": "Disable Windows Copilot",
-    "description": "Removes the Copilot AI button and disables the feature",
-    "category": "Privacy",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
-        "name": "TurnOffWindowsCopilot",
-        "type": "DWord",
-        "value": 1
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
-        "name": "TurnOffWindowsCopilot",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  },
-  {
-    "id": "disable_start_suggestions",
-    "name": "Disable Start Menu Ads & Suggestions",
-    "description": "Removes sponsored apps and suggestions from Start Menu",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SystemPaneSuggestionsEnabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SubscribedContent-338388Enabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SubscribedContent-338389Enabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SubscribedContent-353698Enabled",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_lockscreen_ads",
-    "name": "Disable Lock Screen Ads & Spotlight",
-    "description": "Removes ads and Spotlight content from the lock screen",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "RotatingLockScreenEnabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SubscribedContent-338387Enabled",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_tips_notifications",
-    "name": "Disable Windows Tips & Suggestions Notifications",
-    "description": "Stops Windows from showing tips, tricks, and suggestions",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "name": "SoftLandingEnabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
-        "name": "ScoobeSystemSettingEnabled",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "taskbar_left_align",
-    "name": "Taskbar - Align to Left",
-    "description": "Moves taskbar icons to the left (Windows 10 style)",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "TaskbarAl",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "taskbar_remove_widgets",
-    "name": "Taskbar - Remove Widgets Button",
-    "description": "Removes the Widgets (news feed) button from the taskbar",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "TaskbarDa",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "taskbar_remove_chat",
-    "name": "Taskbar - Remove Chat/Teams Button",
-    "description": "Removes the Meet Now / Teams Chat button from the taskbar",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "TaskbarMn",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "taskbar_remove_search",
-    "name": "Taskbar - Remove Search Box",
-    "description": "Hides the search box from the taskbar (icon only or hidden)",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
-        "name": "SearchboxTaskbarMode",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "show_file_extensions",
-    "name": "File Explorer - Show File Extensions",
-    "description": "Shows file extensions for all known file types",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "HideFileExt",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "show_hidden_files",
-    "name": "File Explorer - Show Hidden Files",
-    "description": "Makes hidden files and folders visible",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "name": "Hidden",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  },
-  {
-    "id": "disable_autoplay",
-    "name": "Disable AutoPlay",
-    "description": "Stops Windows from automatically running programs from removable drives",
-    "category": "Security",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
-        "name": "DisableAutoplay",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  },
-  {
-    "id": "disable_autorun",
-    "name": "Disable AutoRun",
-    "description": "Disables AutoRun for all drive types (security best practice)",
-    "category": "Security",
-    "registry": [
-      {
-        "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\IniFileMapping\\Autorun.inf",
-        "name": "",
-        "type": "String",
-        "value": "@SYS:DoesNotExist"
-      }
-    ]
-  },
-  {
-    "id": "disable_gamebar",
-    "name": "Disable Xbox Game Bar",
-    "description": "Disables the Xbox Game Bar overlay (Win+G)",
-    "category": "Performance",
-    "registry": [
-      {
-        "path": "HKCU:\\System\\GameConfigStore",
-        "name": "GameDVR_Enabled",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
-        "name": "AllowGameDVR",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_hibernate",
-    "name": "Disable Hibernation",
-    "description": "Disables hibernation and removes hiberfil.sys to free disk space",
-    "category": "Performance",
-    "command": "powercfg /h off"
-  },
-  {
-    "id": "enable_dark_mode",
-    "name": "Enable Dark Mode",
-    "description": "Enables dark mode for apps and the system UI",
-    "category": "UI",
-    "registry": [
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
-        "name": "AppsUseLightTheme",
-        "type": "DWord",
-        "value": 0
-      },
-      {
-        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
-        "name": "SystemUsesLightTheme",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_mouse_acceleration",
-    "name": "Disable Mouse Acceleration (Enhance Pointer Precision)",
-    "description": "Disables mouse acceleration for more consistent pointer movement",
-    "category": "Performance",
-    "registry": [
-      {
-        "path": "HKCU:\\Control Panel\\Mouse",
-        "name": "MouseSpeed",
-        "type": "String",
-        "value": "0"
-      },
-      {
-        "path": "HKCU:\\Control Panel\\Mouse",
-        "name": "MouseThreshold1",
-        "type": "String",
-        "value": "0"
-      },
-      {
-        "path": "HKCU:\\Control Panel\\Mouse",
-        "name": "MouseThreshold2",
-        "type": "String",
-        "value": "0"
-      }
-    ]
-  },
-  {
-    "id": "enable_god_mode",
-    "name": "Create God Mode Shortcut",
-    "description": "Creates a desktop shortcut with access to ALL Windows settings",
-    "category": "UI",
-    "special": "god_mode"
-  },
-  {
-    "id": "disable_fast_startup",
-    "name": "Disable Fast Startup",
-    "description": "Disables Fast Startup which can cause issues with dual-boot and updates",
-    "category": "Performance",
-    "registry": [
-      {
-        "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
-        "name": "HiberbootEnabled",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "disable_remote_assistance",
-    "name": "Disable Remote Assistance",
-    "description": "Disables Windows Remote Assistance (security recommendation)",
-    "category": "Security",
-    "registry": [
-      {
-        "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
-        "name": "fAllowToGetHelp",
-        "type": "DWord",
-        "value": 0
-      }
-    ]
-  },
-  {
-    "id": "set_utc_time",
-    "name": "Set Hardware Clock to UTC",
-    "description": "Makes Windows use UTC for the hardware clock (better for dual-boot with Linux)",
-    "category": "Performance",
-    "registry": [
-      {
-        "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
-        "name": "RealTimeIsUniversal",
-        "type": "DWord",
-        "value": 1
-      }
-    ]
-  }
+  {"id":"disable_telemetry","name":"Disable Telemetry & Diagnostic Data","description":"Stops Windows from sending diagnostic data, usage stats and crash reports to Microsoft","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection","name":"AllowTelemetry","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection","name":"AllowTelemetry","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection","name":"AllowTelemetry","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection","name":"LimitDiagnosticLogCollection","type":"DWord","value":1}]},
+  {"id":"disable_activity_history","name":"Disable Activity History","description":"Stops Windows from storing and uploading your activity history to Microsoft","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System","name":"EnableActivityFeed","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System","name":"PublishUserActivities","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System","name":"UploadUserActivities","type":"DWord","value":0}]},
+  {"id":"disable_advertising_id","name":"Disable Advertising ID","description":"Disables the advertising ID used to track you across apps and show targeted ads","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo","name":"Enabled","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo","name":"DisabledByGroupPolicy","type":"DWord","value":1}]},
+  {"id":"disable_location","name":"Disable Location Tracking","description":"Disables the location service system-wide and denies app location access","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location","name":"Value","type":"String","value":"Deny"},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors","name":"DisableLocation","type":"DWord","value":1}]},
+  {"id":"disable_find_my_device","name":"Disable Find My Device","description":"Stops Windows from periodically uploading your location to Microsoft for Find My Device","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice","name":"AllowFindMyDevice","type":"DWord","value":0}]},
+  {"id":"disable_cortana","name":"Disable Cortana","description":"Disables Cortana completely and removes web search integration from Start Menu","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search","name":"AllowCortana","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search","name":"AllowSearchToUseLocation","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search","name":"DisableWebSearch","type":"DWord","value":1}]},
+  {"id":"disable_bing_search","name":"Disable Bing in Start Menu Search","description":"Removes Bing web results and Copilot from Start Menu search","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search","name":"BingSearchEnabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search","name":"CortanaConsent","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search","name":"EnableDynamicContentInWSB","type":"DWord","value":0}]},
+  {"id":"disable_search_highlights","name":"Disable Search Highlights","description":"Removes trending topics and news highlights from the taskbar search bar","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Feeds\\DSB","name":"ShowDynamicContent","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SearchSettings","name":"IsDynamicSearchBoxEnabled","type":"DWord","value":0}]},
+  {"id":"disable_app_launch_tracking","name":"Disable App Launch Tracking","description":"Stops Windows from tracking which apps you launch for personalization","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"Start_TrackProgs","type":"DWord","value":0}]},
+  {"id":"disable_consumer_features","name":"Disable Auto-Install Suggested Apps","description":"Prevents Windows from automatically installing sponsored and suggested apps from the Store","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent","name":"DisableWindowsConsumerFeatures","type":"DWord","value":1},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SilentInstalledAppsEnabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"ContentDeliveryAllowed","type":"DWord","value":0}]},
+  {"id":"disable_background_apps","name":"Disable Background Apps","description":"Prevents Microsoft Store apps from running in the background and consuming resources","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications","name":"GlobalUserDisabled","type":"DWord","value":1}]},
+  {"id":"disable_lockscreen_ads","name":"Disable Lock Screen Ads & Spotlight","description":"Removes ads, tips, and Windows Spotlight content from the lock screen","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"RotatingLockScreenEnabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SubscribedContent-338387Enabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SubscribedContent-338386Enabled","type":"DWord","value":0}]},
+  {"id":"disable_tips_notifications","name":"Disable Windows Tips & Feature Suggestions","description":"Stops Windows from showing unsolicited tips, tricks and feature suggestion notifications","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SoftLandingEnabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement","name":"ScoobeSystemSettingEnabled","type":"DWord","value":0}]},
+  {"id":"disable_start_suggestions","name":"Disable Start Menu Ads & Recommendations","description":"Removes sponsored apps and recommended content from the Windows 11 Start Menu","category":"Privacy","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SystemPaneSuggestionsEnabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SubscribedContent-338388Enabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SubscribedContent-338389Enabled","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager","name":"SubscribedContent-353698Enabled","type":"DWord","value":0}]},
+  {"id":"disable_error_reporting","name":"Disable Windows Error Reporting","description":"Stops Windows from sending crash and error reports to Microsoft","category":"Privacy","registry":[{"path":"HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting","name":"Disabled","type":"DWord","value":1},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting","name":"Disabled","type":"DWord","value":1}]},
+  {"id":"disable_diagnostics_svc","name":"Disable Diagnostic Tracking Service","description":"Disables DiagTrack (Connected User Experiences) and WAP push message routing services","category":"Privacy","services":["DiagTrack","dmwappushservice"]},
+
+  {"id":"disable_copilot","name":"Disable Windows Copilot","description":"Removes the Copilot AI button from the taskbar and disables the feature entirely","category":"AI","registry":[{"path":"HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot","name":"TurnOffWindowsCopilot","type":"DWord","value":1},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot","name":"TurnOffWindowsCopilot","type":"DWord","value":1}]},
+  {"id":"disable_recall","name":"Disable Windows Recall","description":"Disables the Recall AI feature that continuously screenshots and indexes your entire screen activity","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI","name":"DisableAIDataAnalysis","type":"DWord","value":1},{"path":"HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI","name":"DisableAIDataAnalysis","type":"DWord","value":1}]},
+  {"id":"disable_click_to_do","name":"Disable Click To Do","description":"Disables the AI-powered Click To Do text and image analysis overlay","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI","name":"DisableClickToDo","type":"DWord","value":1}]},
+  {"id":"disable_ai_svc","name":"Disable AI Fabric Service (WSAIFabricSvc)","description":"Prevents the Windows AI Fabric Service from starting automatically","category":"AI","services":["WSAIFabricSvc"]},
+  {"id":"disable_edge_ai","name":"Disable Edge AI & Copilot Sidebar","description":"Removes the Copilot sidebar, shopping assistant, and AI writing tools from Microsoft Edge","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge","name":"HubsSidebarEnabled","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge","name":"CopilotCDPPageContext","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge","name":"DiscoverPageContextEnabled","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge","name":"MicrosoftEdgeInsiderPromotionEnabled","type":"DWord","value":0}]},
+  {"id":"disable_paint_ai","name":"Disable Paint AI (Cocreator)","description":"Disables AI image generation and Cocreator tools in the Paint application","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Paint","name":"DisablePaintAI","type":"DWord","value":1}]},
+  {"id":"disable_notepad_ai","name":"Disable Notepad AI","description":"Disables AI writing suggestions and rewrite features in the Notepad app","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Notepad","name":"DisableNotepadAI","type":"DWord","value":1}]},
+  {"id":"disable_desktop_spotlight","name":"Disable Desktop Spotlight & Dynamic Backgrounds","description":"Disables Windows Spotlight AI-curated backgrounds, tips and information on the desktop","category":"AI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent","name":"DisableWindowsSpotlightFeatures","type":"DWord","value":1},{"path":"HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent","name":"DisableWindowsSpotlightFeatures","type":"DWord","value":1}]},
+
+  {"id":"taskbar_left_align","name":"Align Taskbar Icons to Left","description":"Moves all taskbar icons to the left corner (classic Windows 10 style)","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"TaskbarAl","type":"DWord","value":0}]},
+  {"id":"taskbar_remove_widgets","name":"Remove Widgets Button from Taskbar","description":"Removes the News & Interests Widgets button from the taskbar","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"TaskbarDa","type":"DWord","value":0}]},
+  {"id":"taskbar_remove_chat","name":"Remove Chat/Teams Button from Taskbar","description":"Removes the Meet Now and Microsoft Teams Chat button from the taskbar","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"TaskbarMn","type":"DWord","value":0}]},
+  {"id":"taskbar_hide_search","name":"Hide Search Box from Taskbar","description":"Hides the search box or icon from the taskbar to save space","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search","name":"SearchboxTaskbarMode","type":"DWord","value":0}]},
+  {"id":"taskbar_hide_taskview","name":"Hide Task View Button from Taskbar","description":"Removes the Task View (virtual desktops) button from the taskbar","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"ShowTaskViewButton","type":"DWord","value":0}]},
+  {"id":"taskbar_end_task","name":"Add End Task to Taskbar Right-Click","description":"Adds an End Task option when right-clicking apps on the taskbar for quick force-quit","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings","name":"TaskbarEndTask","type":"DWord","value":1}]},
+  {"id":"hide_start_recommendations","name":"Hide Start Menu Recommended Section","description":"Hides the Recommended section in the Windows 11 Start Menu","category":"UI","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer","name":"HideRecentlyAddedApps","type":"DWord","value":1},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"Start_IrisRecommendations","type":"DWord","value":0}]},
+  {"id":"restore_classic_context_menu","name":"Restore Classic Right-Click Context Menu","description":"Restores the full Windows 10 style context menu instead of the simplified Windows 11 one","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32","name":"","type":"String","value":""}]},
+  {"id":"show_file_extensions","name":"Show File Extensions in Explorer","description":"Shows file extensions (.exe, .txt, .zip) for all files — a must-have security setting","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"HideFileExt","type":"DWord","value":0}]},
+  {"id":"show_hidden_files","name":"Show Hidden Files & Folders","description":"Makes hidden files and folders visible in File Explorer","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"Hidden","type":"DWord","value":1}]},
+  {"id":"explorer_to_this_pc","name":"Open File Explorer to 'This PC'","description":"Makes File Explorer always open to This PC instead of Home or Quick Access","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"LaunchTo","type":"DWord","value":1}]},
+  {"id":"hide_gallery","name":"Hide Gallery from File Explorer","description":"Removes the Gallery entry from the File Explorer left navigation pane","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}","name":"System.IsPinnedToNameSpaceTree","type":"DWord","value":0}]},
+  {"id":"enable_dark_mode","name":"Enable System-Wide Dark Mode","description":"Enables dark mode for all apps and the Windows system UI","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize","name":"AppsUseLightTheme","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize","name":"SystemUsesLightTheme","type":"DWord","value":0}]},
+  {"id":"disable_transparency","name":"Disable Transparency Effects","description":"Disables transparent blur on Start Menu, taskbar, and other UI — improves performance on low-end hardware","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize","name":"EnableTransparency","type":"DWord","value":0}]},
+  {"id":"disable_snap_layouts","name":"Disable Snap Layouts & Snap Assist","description":"Disables window snapping, Snap Assist, and the Snap Layouts flyout on the maximize button","category":"UI","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"SnapAssist","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"EnableSnapBar","type":"DWord","value":0},{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced","name":"EnableTaskGroups","type":"DWord","value":0}]},
+  {"id":"disable_sticky_keys","name":"Disable Sticky Keys Popup","description":"Disables the annoying Sticky Keys accessibility prompt when Shift is pressed 5 times","category":"UI","registry":[{"path":"HKCU:\\Control Panel\\Accessibility\\StickyKeys","name":"Flags","type":"String","value":"506"}]},
+  {"id":"enable_god_mode","name":"Create God Mode Desktop Shortcut","description":"Creates a special folder on the Desktop with access to all 200+ Windows settings in one place","category":"UI","special":"god_mode"},
+
+  {"id":"disable_gamebar","name":"Disable Xbox Game Bar & DVR","description":"Disables the Xbox Game Bar overlay (Win+G) and background game recording","category":"Performance","registry":[{"path":"HKCU:\\System\\GameConfigStore","name":"GameDVR_Enabled","type":"DWord","value":0},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR","name":"AllowGameDVR","type":"DWord","value":0}]},
+  {"id":"disable_fullscreen_opt","name":"Disable Fullscreen Optimizations","description":"Disables FSO which can introduce input lag in some games","category":"Performance","registry":[{"path":"HKCU:\\System\\GameConfigStore","name":"GameDVR_FSEBehavior","type":"DWord","value":2},{"path":"HKCU:\\System\\GameConfigStore","name":"GameDVR_FSEBehaviorMode","type":"DWord","value":2}]},
+  {"id":"disable_animations","name":"Disable UI Animations & Visual Effects","description":"Disables window animations, shadows, and eye candy for a snappier, faster-feeling UI","category":"Performance","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects","name":"VisualFXSetting","type":"DWord","value":2}]},
+  {"id":"disable_hibernate","name":"Disable Hibernation","description":"Disables hibernation and removes hiberfil.sys to reclaim several GB of disk space","category":"Performance","command":"powercfg /h off"},
+  {"id":"disable_fast_startup","name":"Disable Fast Startup","description":"Disables Fast Startup which can cause issues with dual-boot setups and pending Windows Updates","category":"Performance","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power","name":"HiberbootEnabled","type":"DWord","value":0}]},
+  {"id":"ultimate_performance","name":"Enable Ultimate Performance Power Plan","description":"Unlocks and activates the hidden Ultimate Performance power plan for maximum CPU throughput","category":"Performance","special":"ultimate_performance"},
+  {"id":"disable_mouse_accel","name":"Disable Mouse Acceleration","description":"Disables Enhance Pointer Precision for a consistent 1:1 raw mouse feel — great for gaming","category":"Performance","registry":[{"path":"HKCU:\\Control Panel\\Mouse","name":"MouseSpeed","type":"String","value":"0"},{"path":"HKCU:\\Control Panel\\Mouse","name":"MouseThreshold1","type":"String","value":"0"},{"path":"HKCU:\\Control Panel\\Mouse","name":"MouseThreshold2","type":"String","value":"0"}]},
+  {"id":"disable_storage_sense","name":"Disable Storage Sense","description":"Stops Windows from automatically deleting files in Temp folders and Recycle Bin","category":"Performance","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy","name":"01","type":"DWord","value":0}]},
+
+  {"id":"disable_autoplay","name":"Disable AutoPlay","description":"Stops Windows from automatically opening or running content from removable drives","category":"Security","registry":[{"path":"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers","name":"DisableAutoplay","type":"DWord","value":1}]},
+  {"id":"disable_remote_assistance","name":"Disable Remote Assistance","description":"Disables Windows Remote Assistance to prevent unauthorized remote connections","category":"Security","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance","name":"fAllowToGetHelp","type":"DWord","value":0}]},
+  {"id":"disable_wpbt","name":"Disable WPBT (Vendor Program Execution)","description":"Blocks Windows Platform Binary Table from forcing vendor programs to run at every boot","category":"Security","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager","name":"DisableWpbtExecution","type":"DWord","value":1}]},
+
+  {"id":"set_utc_time","name":"Set Hardware Clock to UTC","description":"Makes Windows treat the hardware clock as UTC — fixes time sync issues when dual-booting Linux","category":"System","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation","name":"RealTimeIsUniversal","type":"DWord","value":1}]},
+  {"id":"enable_numlock","name":"Enable NumLock on Startup","description":"Makes NumLock automatically active when Windows logs in","category":"System","registry":[{"path":"HKCU:\\Control Panel\\Keyboard","name":"InitialKeyboardIndicators","type":"String","value":"2"}]},
+  {"id":"disable_error_reporting_sys","name":"Disable Windows Error Reporting Service","description":"Stops the WerSvc service from sending error and crash reports to Microsoft","category":"System","services":["WerSvc"]},
+
+  {"id":"disable_auto_reboot","name":"Prevent Auto-Reboot After Updates","description":"Stops Windows from forcing a restart when you are logged in after installing updates","category":"Updates","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU","name":"NoAutoRebootWithLoggedOnUsers","type":"DWord","value":1},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU","name":"AUPowerManagement","type":"DWord","value":0}]},
+  {"id":"defer_feature_updates","name":"Defer Feature Updates by 7 Days","description":"Prevents your PC from being one of the first to receive new feature updates","category":"Updates","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate","name":"DeferFeatureUpdates","type":"DWord","value":1},{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate","name":"DeferFeatureUpdatesPeriodInDays","type":"DWord","value":7}]},
+  {"id":"disable_delivery_optimization","name":"Disable Delivery Optimization P2P Uploads","description":"Stops Windows from uploading your downloaded updates to other PCs on the internet to save bandwidth","category":"Updates","registry":[{"path":"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization","name":"DODownloadMode","type":"DWord","value":0}]},
+  {"id":"disable_update_svc","name":"Disable Windows Update Service","description":"Disables the Windows Update service entirely — WARNING: you will not receive security patches","category":"Updates","services":["wuauserv"]},
+
+  {"id":"disable_ipv6","name":"Disable IPv6","description":"Disables IPv6 on all network adapters — only use if you do not need IPv6 connectivity","category":"Network","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters","name":"DisabledComponents","type":"DWord","value":255}]},
+  {"id":"disable_teredo","name":"Disable Teredo IPv6 Tunneling","description":"Disables Teredo tunneling (IPv6 over IPv4) — reduces potential attack surface","category":"Network","command":"netsh interface teredo set state disabled"},
+  {"id":"prefer_ipv4","name":"Prefer IPv4 over IPv6","description":"Makes IPv4 the preferred protocol for local network connections — improves LAN latency","category":"Network","registry":[{"path":"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters","name":"DisabledComponents","type":"DWord","value":32}]},
+
+  {"id":"delete_temp_files","name":"Clean Temporary Files","description":"Deletes all files in %TEMP% and C:\\Windows\\Temp to free up disk space","category":"Cleanup","special":"delete_temp"},
+  {"id":"create_restore_point","name":"Create System Restore Point","description":"Creates a Windows System Restore Point before making changes — always a good safety net","category":"Cleanup","special":"restore_point"},
+  {"id":"flush_dns","name":"Flush DNS Cache","description":"Clears the DNS resolver cache to fix domain name resolution issues","category":"Cleanup","command":"ipconfig /flushdns"}
 ]

@@ -15,8 +15,9 @@ SUCCESS  = "#16A34A"
 
 
 class AboutTab(ctk.CTkFrame):
-    def __init__(self, parent, **kwargs):
+    def __init__(self, parent, set_status=None, **kwargs):
         super().__init__(parent, fg_color=BG_DARK, corner_radius=0, **kwargs)
+        self._set_status = set_status
         self._build()
 
     def _build(self):
@@ -35,7 +36,7 @@ class AboutTab(ctk.CTkFrame):
         ).pack()
 
         ctk.CTkLabel(
-            center, text="Fresh Install Optimizer  •  v1.0.0",
+            center, text="Fresh Install Optimizer  •  v2.0",
             font=ctk.CTkFont(size=14), text_color=FG_MUTED
         ).pack(pady=(4, 20))
 

@@ -1,121 +1,31 @@
 [
-  {
-    "name": "DiagTrack",
-    "display_name": "Connected User Experiences and Telemetry",
-    "description": "Sends usage and diagnostic data to Microsoft. Pure telemetry.",
-    "category": "Telemetry",
-    "safe": true
-  },
-  {
-    "name": "dmwappushservice",
-    "display_name": "Device Management WAP Push Message Routing Service",
-    "description": "Routes WAP Push messages. Also used by telemetry pipeline.",
-    "category": "Telemetry",
-    "safe": true
-  },
-  {
-    "name": "SysMain",
-    "display_name": "SysMain (SuperFetch)",
-    "description": "Preloads apps into RAM. Can cause high disk usage on HDDs. OK to disable on SSDs.",
-    "category": "Performance",
-    "safe": true
-  },
-  {
-    "name": "WSearch",
-    "display_name": "Windows Search Indexing",
-    "description": "Indexes files for faster search. Causes high disk usage. Safe to disable if you rarely search.",
-    "category": "Performance",
-    "safe": true
-  },
-  {
-    "name": "Fax",
-    "display_name": "Fax",
-    "description": "Fax service. Nobody uses fax anymore.",
-    "category": "Useless",
-    "safe": true
-  },
-  {
-    "name": "MapsBroker",
-    "display_name": "Downloaded Maps Manager",
-    "description": "Manages offline maps. Safe to disable if you don't use Windows Maps.",
-    "category": "Useless",
-    "safe": true
-  },
-  {
-    "name": "RetailDemo",
-    "display_name": "Retail Demo Service",
-    "description": "Used for Windows store demos. Completely useless on personal PCs.",
-    "category": "Useless",
-    "safe": true
-  },
-  {
-    "name": "XboxGipSvc",
-    "display_name": "Xbox Accessory Management Service",
-    "description": "Manages Xbox accessories. Safe to disable if you don't use Xbox controllers.",
-    "category": "Gaming",
-    "safe": true
-  },
-  {
-    "name": "XblAuthManager",
-    "display_name": "Xbox Live Auth Manager",
-    "description": "Xbox Live authentication. Disable if you don't use Xbox.",
-    "category": "Gaming",
-    "safe": true
-  },
-  {
-    "name": "XblGameSave",
-    "display_name": "Xbox Live Game Save",
-    "description": "Xbox Live game save sync. Disable if you don't use Xbox.",
-    "category": "Gaming",
-    "safe": true
-  },
-  {
-    "name": "XboxNetApiSvc",
-    "display_name": "Xbox Live Networking Service",
-    "description": "Xbox networking APIs. Disable if you don't use Xbox.",
-    "category": "Gaming",
-    "safe": true
-  },
-  {
-    "name": "lfsvc",
-    "display_name": "Geolocation Service",
-    "description": "Location tracking service. Safe to disable if you don't need location features.",
-    "category": "Privacy",
-    "safe": true
-  },
-  {
-    "name": "WerSvc",
-    "display_name": "Windows Error Reporting Service",
-    "description": "Sends crash reports to Microsoft. Privacy concern.",
-    "category": "Telemetry",
-    "safe": true
-  },
-  {
-    "name": "PcaSvc",
-    "display_name": "Program Compatibility Assistant Service",
-    "description": "Monitors programs for compatibility issues and sends data to Microsoft.",
-    "category": "Telemetry",
-    "safe": true
-  },
-  {
-    "name": "RemoteRegistry",
-    "display_name": "Remote Registry",
-    "description": "Allows remote computers to modify the registry. Security risk, disable it.",
-    "category": "Security",
-    "safe": true
-  },
-  {
-    "name": "TrkWks",
-    "display_name": "Distributed Link Tracking Client",
-    "description": "Maintains links between NTFS files. Rarely needed on personal computers.",
-    "category": "Useless",
-    "safe": true
-  },
-  {
-    "name": "wisvc",
-    "display_name": "Windows Insider Service",
-    "description": "Windows Insider Program telemetry. Safe to disable if you're not an Insider.",
-    "category": "Telemetry",
-    "safe": true
-  }
+  {"name":"DiagTrack","display_name":"Connected User Experiences & Telemetry","description":"Sends usage and diagnostic data to Microsoft. Pure telemetry — safe to disable.","category":"Telemetry","safe":true},
+  {"name":"dmwappushservice","display_name":"WAP Push Message Routing Service","description":"Routes WAP push messages, also used by the telemetry pipeline.","category":"Telemetry","safe":true},
+  {"name":"WerSvc","display_name":"Windows Error Reporting Service","description":"Collects and sends crash reports to Microsoft. Disable to stop crash uploads.","category":"Telemetry","safe":true},
+  {"name":"PcaSvc","display_name":"Program Compatibility Assistant","description":"Monitors app compatibility issues and sends data to Microsoft.","category":"Telemetry","safe":true},
+  {"name":"WdiServiceHost","display_name":"Diagnostic Service Host","description":"Hosts diagnostic services for Windows DPS. Not needed on most PCs.","category":"Telemetry","safe":true},
+
+  {"name":"SysMain","display_name":"SysMain (SuperFetch)","description":"Preloads apps into RAM. Can cause high disk usage on HDDs — safe to disable on SSDs.","category":"Performance","safe":true},
+  {"name":"WSearch","display_name":"Windows Search Indexing","description":"Indexes your files for faster search results. Causes high disk usage. Disable if you rarely use Windows Search.","category":"Performance","safe":true},
+  {"name":"TabletInputService","display_name":"Touch Keyboard & Handwriting Panel","description":"Handles touch keyboard and handwriting. Safe to disable on non-touch desktops.","category":"Performance","safe":true},
+
+  {"name":"Fax","display_name":"Fax Service","description":"Sends and receives faxes. Nobody uses fax on a PC anymore.","category":"Useless","safe":true},
+  {"name":"MapsBroker","display_name":"Downloaded Maps Manager","description":"Manages offline maps for the Windows Maps app. Safe to disable if you don't use Maps.","category":"Useless","safe":true},
+  {"name":"RetailDemo","display_name":"Retail Demo Service","description":"Used for in-store Windows demos. Completely pointless on a personal PC.","category":"Useless","safe":true},
+  {"name":"lfsvc","display_name":"Geolocation Service","description":"Provides location data to apps. Disable to stop location tracking.","category":"Useless","safe":true},
+  {"name":"WMPNetworkSvc","display_name":"Windows Media Player Network Sharing","description":"Shares Windows Media Player library over the network. Safe to disable.","category":"Useless","safe":true},
+  {"name":"icssvc","display_name":"Windows Mobile Hotspot Service","description":"Provides hotspot functionality. Disable if you never use your PC as a hotspot.","category":"Useless","safe":true},
+  {"name":"NcdAutoSetup","display_name":"Network Connected Devices Auto-Setup","description":"Automatically installs network-connected devices. Can be disabled on stable setups.","category":"Useless","safe":true},
+
+  {"name":"XboxGipSvc","display_name":"Xbox Accessory Management","description":"Manages Xbox accessories. Safe to disable if you don't use Xbox controllers.","category":"Gaming","safe":true},
+  {"name":"XblAuthManager","display_name":"Xbox Live Auth Manager","description":"Xbox Live authentication service. Disable if you don't use Xbox Game Pass.","category":"Gaming","safe":true},
+  {"name":"XblGameSave","display_name":"Xbox Live Game Save","description":"Syncs Xbox game saves to the cloud. Disable if you don't play Xbox games.","category":"Gaming","safe":true},
+  {"name":"XboxNetApiSvc","display_name":"Xbox Live Networking","description":"Xbox Live networking APIs for multiplayer. Disable if you don't play Xbox titles.","category":"Gaming","safe":true},
+
+  {"name":"RemoteRegistry","display_name":"Remote Registry","description":"Allows remote editing of your registry. A security risk — should always be disabled.","category":"Security","safe":true},
+  {"name":"RemoteAccess","display_name":"Routing and Remote Access","description":"Enables network routing and VPN server. Disable if you don't host VPNs.","category":"Security","safe":true},
+  {"name":"TrkWks","display_name":"Distributed Link Tracking Client","description":"Tracks shortcuts to files across a network. Safe to disable on standalone PCs.","category":"Security","safe":true},
+
+  {"name":"wscsvc","display_name":"Security Center","description":"Monitors antivirus and firewall status. Disable to remove Security Center notifications (NOT recommended).","category":"Security","safe":false},
+  {"name":"WdNisSvc","display_name":"Windows Defender Network Inspection","description":"Network inspection service for Windows Defender. Only disable if using a third-party AV.","category":"Security","safe":false}
 ]
