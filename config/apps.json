@@ -1,0 +1,248 @@
+[
+  {
+    "name": "3D Viewer",
+    "package": "Microsoft.Microsoft3DViewer",
+    "description": "3D model viewer, rarely used",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Bing News",
+    "package": "Microsoft.BingNews",
+    "description": "News aggregator with ads",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Bing Weather",
+    "package": "Microsoft.BingWeather",
+    "description": "Weather app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Bing Finance",
+    "package": "Microsoft.BingFinance",
+    "description": "Finance/stocks app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Bing Sports",
+    "package": "Microsoft.BingSports",
+    "description": "Sports news app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Cortana",
+    "package": "Microsoft.549981C3F5F10",
+    "description": "Microsoft's AI assistant",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Disney+",
+    "package": "Disney.37853FC22B2CE",
+    "description": "Disney streaming service",
+    "category": "Third-party"
+  },
+  {
+    "name": "Facebook",
+    "package": "Facebook.317180B0BB486",
+    "description": "Facebook app",
+    "category": "Third-party"
+  },
+  {
+    "name": "Feedback Hub",
+    "package": "Microsoft.WindowsFeedbackHub",
+    "description": "Microsoft feedback tool (telemetry)",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Get Help",
+    "package": "Microsoft.GetHelp",
+    "description": "Microsoft support app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Groove Music",
+    "package": "Microsoft.ZuneMusic",
+    "description": "Microsoft music player",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Instagram",
+    "package": "Facebook.Instagram",
+    "description": "Instagram app",
+    "category": "Third-party"
+  },
+  {
+    "name": "Mail & Calendar",
+    "package": "microsoft.windowscommunicationsapps",
+    "description": "Mail and calendar app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Maps",
+    "package": "Microsoft.WindowsMaps",
+    "description": "Windows Maps app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Messaging",
+    "package": "Microsoft.Messaging",
+    "description": "SMS/messaging app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Microsoft Clipchamp",
+    "package": "Clipchamp.Clipchamp",
+    "description": "Video editor",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Microsoft Family Safety",
+    "package": "MicrosoftCorporationII.MicrosoftFamily",
+    "description": "Parental controls app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Microsoft Solitaire Collection",
+    "package": "Microsoft.MicrosoftSolitaireCollection",
+    "description": "Solitaire game with ads",
+    "category": "Games"
+  },
+  {
+    "name": "Microsoft Teams (Personal)",
+    "package": "MicrosoftTeams",
+    "description": "Teams personal (chat app)",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Mixed Reality Portal",
+    "package": "Microsoft.MixedReality.Portal",
+    "description": "VR/AR portal",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Movies & TV",
+    "package": "Microsoft.ZuneVideo",
+    "description": "Microsoft video player",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Office Hub",
+    "package": "Microsoft.MicrosoftOfficeHub",
+    "description": "Office advertisement app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "OneDrive",
+    "package": "Microsoft.OneDriveSync",
+    "description": "Cloud storage with auto-sync",
+    "category": "Microsoft"
+  },
+  {
+    "name": "OneNote",
+    "package": "Microsoft.Office.OneNote",
+    "description": "Note-taking app (store version)",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Paint 3D",
+    "package": "Microsoft.MSPaint",
+    "description": "3D paint app (old MS Paint replacement)",
+    "category": "Microsoft"
+  },
+  {
+    "name": "People",
+    "package": "Microsoft.People",
+    "description": "Contacts app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Print 3D",
+    "package": "Microsoft.Print3D",
+    "description": "3D printing app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Skype",
+    "package": "Microsoft.SkypeApp",
+    "description": "Skype messaging app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Solitaire Collection",
+    "package": "Microsoft.MicrosoftSolitaireCollection",
+    "description": "Solitaire with ads",
+    "category": "Games"
+  },
+  {
+    "name": "Spotify",
+    "package": "SpotifyAB.SpotifyMusic",
+    "description": "Spotify music player (store version)",
+    "category": "Third-party"
+  },
+  {
+    "name": "Tips",
+    "package": "Microsoft.Getstarted",
+    "description": "Windows tips / advertisements",
+    "category": "Microsoft"
+  },
+  {
+    "name": "TikTok",
+    "package": "ByteDance.TikTok",
+    "description": "TikTok app",
+    "category": "Third-party"
+  },
+  {
+    "name": "Todos (Microsoft To Do)",
+    "package": "Microsoft.Todos",
+    "description": "Task management app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Twitter / X",
+    "package": "9E2F88E3.Twitter",
+    "description": "Twitter/X app",
+    "category": "Third-party"
+  },
+  {
+    "name": "Voice Recorder",
+    "package": "Microsoft.WindowsSoundRecorder",
+    "description": "Sound recorder app",
+    "category": "Microsoft"
+  },
+  {
+    "name": "Xbox App",
+    "package": "Microsoft.XboxApp",
+    "description": "Xbox companion app",
+    "category": "Games"
+  },
+  {
+    "name": "Xbox Game Bar",
+    "package": "Microsoft.XboxGamingOverlay",
+    "description": "In-game overlay (DVR/telemetry)",
+    "category": "Games"
+  },
+  {
+    "name": "Xbox Game Overlay",
+    "package": "Microsoft.XboxGameOverlay",
+    "description": "Game overlay component",
+    "category": "Games"
+  },
+  {
+    "name": "Xbox Identity Provider",
+    "package": "Microsoft.XboxIdentityProvider",
+    "description": "Xbox sign-in component",
+    "category": "Games"
+  },
+  {
+    "name": "Xbox TCUI",
+    "package": "Microsoft.Xbox.TCUI",
+    "description": "Xbox UI component",
+    "category": "Games"
+  },
+  {
+    "name": "Your Phone / Phone Link",
+    "package": "Microsoft.YourPhone",
+    "description": "Phone Link / Your Phone app",
+    "category": "Microsoft"
+  }
+]
